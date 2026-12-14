@@ -7,6 +7,9 @@
 Contact requests are stored in Lovable Cloud and notify the project's owner at their Lovable sign-in address; two test sends were verified. Project and official-partner sections intentionally contain no unverified claims.
 
 ## Requested refinements
+- [x] Make photograph and logo URLs portable to external hosting, including Vercel.
+- [x] Keep the image correction compatible with the owner's GitHub → Vercel deployment flow.
+- [ ] Verify the user's Vercel deployment after receiving its URL and deployment of the fix.
 - [x] Enlarge the top navigation while preserving a balanced layout.
 - [x] Generate and add a matching photograph for each service direction.
 - [x] Verify desktop/mobile navigation and service photographs.

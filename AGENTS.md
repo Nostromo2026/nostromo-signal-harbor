@@ -33,6 +33,7 @@ use the editor.
 - Shared site navigation and language context wrap the root Outlet; keep every content page as a typed file route so navigation and SSR stay consistent.
 - Solution detail routes use an un-nested filename so they render independently of the solution overview.
 - Centralize translated content and CDN media pointers in browser-safe modules; never hardcode unverified company claims.
+- Resolve Lovable asset paths through the shared assetUrl helper using a verified public Lovable origin, so external hosts do not request their own nonexistent asset endpoints.
 - Keep service photographs keyed by solution slug in the shared media module and opt into them on the services page; this prevents image-order drift and leaves solution imagery unchanged.
 - Contact requests are validated in a public server function and written with the server-only client; RLS exposes no visitor reads, and request keys prevent duplicate retries.
 - The hero uses a single static data-center photograph on every viewport; do not reintroduce background video or motion-dependent media.

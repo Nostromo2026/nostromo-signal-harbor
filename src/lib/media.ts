@@ -7,16 +7,17 @@ import gpu from "@/assets/service-ai-gpu.webp.asset.json";
 import dataCenters from "@/assets/service-data-centers.webp.asset.json";
 import cloud from "@/assets/service-cloud-virtualization.webp.asset.json";
 import support from "@/assets/service-it-support.webp.asset.json";
+import { assetUrl } from "./asset-url";
 export const servicePhotos: Record<string, string> = {
-  "it-infrastructure": infrastructure.url,
-  "network-solutions": network.url,
-  cybersecurity: cybersecurity.url,
-  "ai-gpu": gpu.url,
-  "data-centers": dataCenters.url,
-  "cloud-virtualization": cloud.url,
-  "it-support": support.url,
+  "it-infrastructure": assetUrl(infrastructure.url),
+  "network-solutions": assetUrl(network.url),
+  cybersecurity: assetUrl(cybersecurity.url),
+  "ai-gpu": assetUrl(gpu.url),
+  "data-centers": assetUrl(dataCenters.url),
+  "cloud-virtualization": assetUrl(cloud.url),
+  "it-support": assetUrl(support.url),
 };
 export const media = {
-  poster: poster.url,
-  details: [detail.url],
+  poster: assetUrl(poster.url),
+  details: [assetUrl(detail.url)],
 };

@@ -5,11 +5,12 @@ import { Button } from "@/components/ui/button";
 import { useLanguage } from "./language";
 import { nav, text, type Language } from "@/lib/site-data";
 import logo from "@/assets/nostromo-logo.jpg.asset.json";
+import { assetUrl } from "@/lib/asset-url";
 export function Logo() {
   return (
     <span className="brand-logo">
       <span className="logo-crop">
-        <img src={logo.url} alt="Логотип NOSTROMO" />
+        <img src={assetUrl(logo.url)} alt="Логотип NOSTROMO" />
       </span>
       <span className="logo-type">
         NOSTROMO<small>GLOBAL IT SOLUTIONS</small>

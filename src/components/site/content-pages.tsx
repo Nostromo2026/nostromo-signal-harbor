@@ -16,6 +16,7 @@ import { Ecosystem } from "./ecosystem";
 import { useLanguage } from "./language";
 import { text, solutions, industries, manufacturers, localized } from "@/lib/site-data";
 import { media } from "@/lib/media";
+import { assetUrl } from "@/lib/asset-url";
 const logoPointers = import.meta.glob<{ url: string }>("/src/assets/*-logo.svg.asset.json", {
   eager: true,
   import: "default",
@@ -247,7 +248,7 @@ export function PartnersPage() {
               <div key={m} className="manufacturer-cell">
                 {pointer ? (
                   <div className="vendor-logo">
-                    <img src={pointer.url} alt={m} />
+                    <img src={assetUrl(pointer.url)} alt={m} />
                     <span>{m}</span>
                   </div>
                 ) : (
