@@ -37,4 +37,9 @@ export default tseslint.config(
     },
   },
   eslintPluginPrettier,
+  {
+    // Cloud-generated modules have their own formatting; retain all semantic checks.
+    files: ["src/integrations/supabase/**"],
+    rules: { "prettier/prettier": "off" },
+  },
 );

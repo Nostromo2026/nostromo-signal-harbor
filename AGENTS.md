@@ -36,3 +36,6 @@ use the editor.
 - Keep service photographs keyed by solution slug in the shared media module and opt into them on the services page; this prevents image-order drift and leaves solution imagery unchanged.
 - Contact requests are validated in a public server function and written with the server-only client; RLS exposes no visitor reads, and request keys prevent duplicate retries.
 - The hero uses a single static data-center photograph on every viewport; do not reintroduce background video or motion-dependent media.
+- Keep the hero's bottom controls in normal flex flow so longer translations and narrow screens cannot overlap primary actions.
+- Exempt Cloud-generated integration modules only from formatting lint; retain semantic checks because those files cannot be edited directly.
+- Owner notifications use the contact request key for email idempotency, and email failure never discards a saved submission.

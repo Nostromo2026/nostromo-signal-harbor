@@ -8,7 +8,7 @@ export const contactSchema = z.object({
     .trim()
     .min(7)
     .max(40)
-    .regex(/^[+\d\s()\-]+$/),
+    .regex(/^[+\d\s()-]+$/),
   email: z.email().max(254),
   interest: z.string().trim().min(1).max(100),
   message: z.string().trim().min(10).max(5000),

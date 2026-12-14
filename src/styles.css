@@ -202,8 +202,9 @@ textarea {
   display: none;
 }
 .hero {
-  height: min(850px, calc(100svh - 78px));
-  min-height: 650px;
+  min-height: max(650px, min(850px, calc(100svh - 78px)));
+  display: flex;
+  flex-direction: column;
   position: relative;
   overflow: hidden;
 }
@@ -259,6 +260,7 @@ textarea {
   max-width: 800px;
   width: 65%;
   text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 .hero-content > p {
   font-size: 16px;
@@ -284,10 +286,10 @@ textarea {
   border-color: color-mix(in oklch, var(--foreground) 30%, transparent);
 }
 .hero-bottom {
-  position: absolute;
-  bottom: 37px;
-  left: 0;
-  right: 0;
+  position: relative;
+  margin-top: auto;
+  margin-bottom: 37px;
+  padding-top: 40px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -822,6 +824,7 @@ textarea {
   max-width: 1000px;
   margin: 23px 0;
   text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 .page-heading > p {
   font-size: 16px;
@@ -1317,9 +1320,7 @@ textarea {
     gap: 10px;
   }
   .hero {
-    height: calc(100svh - 70px);
-    min-height: 650px;
-    max-height: 830px;
+    min-height: max(650px, calc(100svh - 70px));
   }
   .hero-media {
     object-position: 60% center;
@@ -1345,7 +1346,7 @@ textarea {
     margin-bottom: 22px;
   }
   .hero h1 {
-    font-size: 38px;
+    font-size: clamp(30px, 9.7vw, 38px);
     line-height: 1.2;
     width: 100%;
     max-width: 450px;
@@ -1368,7 +1369,7 @@ textarea {
     gap: 17px;
   }
   .hero-bottom {
-    bottom: 30px;
+    margin-bottom: 30px;
   }
   .hero-location,
   .hero-side-label {

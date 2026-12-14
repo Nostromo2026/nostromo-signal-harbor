@@ -13,10 +13,18 @@ import { useLanguage } from "./language";
 import { solutions, localized, text } from "@/lib/site-data";
 import { media, servicePhotos } from "@/lib/media";
 export const icons = [Server, Network, ShieldCheck, Cpu, Database, Cloud, Headset];
-export function SolutionGrid({ compact = false, services = false }: { compact?: boolean; services?: boolean }) {
+export function SolutionGrid({
+  compact = false,
+  services = false,
+}: {
+  compact?: boolean;
+  services?: boolean;
+}) {
   const { lang } = useLanguage();
   return (
-    <div className={`solution-grid ${compact ? "compact-grid" : ""} ${services ? "service-grid" : ""}`}>
+    <div
+      className={`solution-grid ${compact ? "compact-grid" : ""} ${services ? "service-grid" : ""}`}
+    >
       {solutions.slice(0, compact ? 6 : 7).map((solution, i) => {
         const Icon = icons[i] ?? Server;
         return (
@@ -28,7 +36,13 @@ export function SolutionGrid({ compact = false, services = false }: { compact?: 
           >
             <div className="solution-image">
               <img
-                src={services ? servicePhotos[solution.slug] : i % 2 === 0 ? media.poster : media.details[0]}
+                src={
+                  services
+                    ? servicePhotos[solution.slug]
+                    : i % 2 === 0
+                      ? media.poster
+                      : media.details[0]
+                }
                 alt={localized(solution.title, lang) ?? solution.name}
                 loading="lazy"
               />

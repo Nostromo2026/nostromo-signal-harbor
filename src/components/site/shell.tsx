@@ -61,8 +61,18 @@ export function Shell({ children }: { children: ReactNode }) {
             <Button asChild className="header-cta">
               <Link
                 to="/contacts"
-                aria-label={text(lang, "Обсудить проект", "Discuss a project", "Loyihani muhokama qilish")}
-                title={text(lang, "Обсудить проект", "Discuss a project", "Loyihani muhokama qilish")}
+                aria-label={text(
+                  lang,
+                  "Обсудить проект",
+                  "Discuss a project",
+                  "Loyihani muhokama qilish",
+                )}
+                title={text(
+                  lang,
+                  "Обсудить проект",
+                  "Discuss a project",
+                  "Loyihani muhokama qilish",
+                )}
               >
                 <span className="header-cta-label">
                   {text(lang, "Обсудить проект", "Discuss a project", "Loyihani muhokama qilish")}
@@ -75,6 +85,8 @@ export function Shell({ children }: { children: ReactNode }) {
               size="icon"
               className="mobile-toggle"
               aria-label={open ? "Закрыть меню" : "Открыть меню"}
+              aria-expanded={open}
+              aria-controls="mobile-navigation"
               onClick={() => setOpen(!open)}
             >
               {open ? <X /> : <Menu />}
@@ -82,9 +94,9 @@ export function Shell({ children }: { children: ReactNode }) {
           </div>
         </div>
         {open && (
-          <nav className="mobile-nav">
+          <nav id="mobile-navigation" className="mobile-nav" aria-label="Мобильная навигация">
             {nav.map(([to, ru, en, uz]) => (
-              <Link key={to} to={to}>
+              <Link key={to} to={to} onClick={() => setOpen(false)}>
                 {text(lang, ru, en, uz)}
                 <ArrowUpRight size={18} />
               </Link>
